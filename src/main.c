@@ -1,5 +1,5 @@
-#include <nyvela/user/syslib.h>
-#include <nyvela/mm/vmm.h>
+#include <lumen/user/syslib.h>
+#include <lumen/mm/vmm.h>
 
 #include "../include/nyvd.h"
 #include "../include/nyvd/query.h"
