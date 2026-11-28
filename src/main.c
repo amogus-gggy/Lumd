@@ -1,8 +1,8 @@
 #include <lumen/user/syslib.h>
 #include <lumen/mm/vmm.h>
 
-#include "../include/nyvd.h"
-#include "../include/nyvd/query.h"
+#include "../include/lumd.h"
+#include "../include/lumd/query.h"
 
 uint64_t next_pid = 1;
 
@@ -240,8 +240,8 @@ void _start(void) {
     sys_call(SYS_WRITE, 1, (uint64_t)buf, sizeof(buf), 0);
   }
   
-  if (!spawn_process("/bin/npcid")) {
-    char buf[] = "Failed to startup /bin/npcid.";
+  if (!spawn_process("/bin/lpcid")) {
+    char buf[] = "Failed to startup /bin/lpcid.";
     sys_call(SYS_WRITE, 1, (uint64_t)buf, sizeof(buf), 0);
   }
 
@@ -256,12 +256,12 @@ void _start(void) {
   for (;;) {
     int64_t size = sys_ipc_poll(msg, sizeof(msg), &sender);
 
-    if (size < (int64_t)sizeof(ipc_nyvd_query_t)) {
+    if (size < (int64_t)sizeof(ipc_lumd_query_t)) {
       sys_yield();
       continue;
     }
 
-    ipc_nyvd_query_t *query = (ipc_nyvd_query_t*)msg;
+    ipc_lumd_query_t *query = (ipc_lumd_query_t*)msg;
 
     if (query->path[0] == '\0') {
       uint64_t res = 0;

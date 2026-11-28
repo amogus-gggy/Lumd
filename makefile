@@ -4,7 +4,7 @@ OBJCOPY := objcopy
 
 BUILD := build
 
-TARGET := $(BUILD)/nyvd
+TARGET := $(BUILD)/lumd
 ELF := $(TARGET).elf
 BIN := $(TARGET).bin
 
